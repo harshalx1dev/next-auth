@@ -28,8 +28,6 @@ export const resetPassword = async (
 
     return { success: "Password reset mail sent!" };
   } catch (error) {
-    console.log(error);
-    
     return { error: "Something went wrong!" };
 
     throw error;
