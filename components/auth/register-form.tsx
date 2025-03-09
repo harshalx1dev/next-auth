@@ -44,8 +44,8 @@ export const RegisterForm = () => {
 
   return (
     <CardWrapper
-      backButtonLabel="Don't have an account?"
-      backButtonHref="/auth/register"
+      backButtonLabel="Already have an account?"
+      backButtonHref="/auth/login"
       headerLabel="Welcome back"
       showSocial
     >
