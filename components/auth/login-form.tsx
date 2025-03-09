@@ -20,6 +20,7 @@ import { FormSuccess } from "../form-success";
 import { login } from "@/actions/login";
 import { useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 export const LoginForm = () => {
   const [isPending, startTransition] = useTransition();
@@ -91,6 +92,9 @@ export const LoginForm = () => {
               )}
             />
           </div>
+          <Button size={'sm'} variant={'link'}>
+            <Link href={'/auth/reset-password'}>Forgot your password?</Link>
+          </Button>
           <FormError message={error || urlError} />
           <FormSuccess message={success} />
           <Button type="submit" className="w-full" disabled={isPending}>
