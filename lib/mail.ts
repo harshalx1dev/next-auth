@@ -10,7 +10,7 @@ const transporter = nodemailer.createTransport({
 
 export const sendVerificationEmail = async (email: string, token: string) => {
 
-  const confirmationLink = `http://localhost:3000/auth/verification?token=${token}`;
+  const confirmationLink = `${process.env.APP_URL}/auth/verification?token=${token}`;
   await transporter.sendMail({
     from: process.env.SMTP_USER_MAIL,
     to: email,
@@ -21,7 +21,7 @@ export const sendVerificationEmail = async (email: string, token: string) => {
 
 export const sendPasswordResetEmail = async (email: string, token: string) => {
   
-  const confirmationLink = `http://localhost:3000/auth/new-password?token=${token}`;
+  const confirmationLink = `${process.env.APP_URL}/auth/new-password?token=${token}`;
   await transporter.sendMail({
     from: process.env.SMTP_USER_MAIL,
     to: email,
