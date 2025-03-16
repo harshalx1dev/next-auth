@@ -12,7 +12,7 @@ import { LoginSchema } from '@/schemas';
 import { AuthError } from 'next-auth';
 import * as zod from 'zod';
 
-export const login = async (values: zod.infer<typeof LoginSchema>) => {
+export const login = async (values: zod.infer<typeof LoginSchema>, callbackUrl?: string) => {
   const validatedData = LoginSchema.safeParse(values);
 
   if (!validatedData.success) return { error: 'Invalid data!' }
@@ -72,7 +72,7 @@ export const login = async (values: zod.infer<typeof LoginSchema>) => {
     await signIn('credentials', {
       email,
       password,
-      redirectTo: DEFAULT_LOGIN_REDIRECT
+      redirectTo: callbackUrl || DEFAULT_LOGIN_REDIRECT
     });
 
   } catch (error) {

@@ -11,7 +11,7 @@ export const NavBar = () => {
 
   return (
     <div className="w-[600px] bg-secondary flex justify-between items-center rounded-xl shadow-sm p-4">
-      <img className="w-auto h-[40px]" src={'https://next-auth.js.org/img/logo/logo-sm.png'} alt="Next Auth Logo" />
+      <Image className="w-auto h-[40px]" src={'https://next-auth.js.org/img/logo/logo-sm.png'} width={40} height={44} alt="Next Auth Logo" />
 
       <div className="flex gap-x-2">
         <Button asChild variant={pathname == '/server' ? 'default' : 'outline'}><Link href={'/server'}>Server</Link></Button>

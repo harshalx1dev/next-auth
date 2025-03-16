@@ -5,14 +5,16 @@ import { FcGoogle } from "react-icons/fc";
 import { Button } from "../ui/button";
 import { signIn } from "next-auth/react";
 import { DEFAULT_LOGIN_REDIRECT } from "@/routes";
+import { useSearchParams } from "next/navigation";
 
 type AuthProviders = 'google' | 'github';
 
 export const Social = () => {
-
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get('callbackUrl') || undefined;
   const handleOAuth = async (provider: AuthProviders) => {
     await signIn(provider, {
-      redirectTo: DEFAULT_LOGIN_REDIRECT
+      redirectTo: callbackUrl || DEFAULT_LOGIN_REDIRECT
     })
   }
 

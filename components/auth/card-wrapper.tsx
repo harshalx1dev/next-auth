@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { Card, CardContent, CardHeader, CardFooter } from "../ui/card";
 import { BackButton } from "./back-button";
 import { Header } from "./header";
@@ -24,7 +25,9 @@ export const CardWrapper = ({ children, headerLabel, backButtonLabel, backButton
       </CardContent>
       {showSocial && (
         <CardFooter>
-          <Social />
+          <Suspense fallback={<div>Loading...</div>}>
+            <Social />
+          </Suspense>
         </CardFooter>
       )}
       <CardFooter>

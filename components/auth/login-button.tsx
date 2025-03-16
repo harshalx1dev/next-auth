@@ -1,6 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "../ui/dialog";
+import { LoginForm } from "./login-form";
 
 interface LoginButtonProps {
   children: React.ReactNode;
@@ -18,7 +20,15 @@ export const LoginButton = ({ children, asChild, mode = 'redirect' }: LoginButto
 
   if (mode === 'modal') {
     return (
-      <span>TODO: Implement Modal!</span>
+      <Dialog>
+        <DialogTrigger asChild={asChild}>
+          {children}
+        </DialogTrigger>
+        <DialogContent className="p-0 w-auto bg-transparent border-none">
+          <DialogTitle className="hidden">Login Form Dialog</DialogTitle>
+          <LoginForm />
+        </DialogContent>
+      </Dialog>
     )
   }
 

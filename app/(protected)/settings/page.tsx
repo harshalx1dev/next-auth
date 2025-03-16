@@ -25,7 +25,7 @@ const SettingsPage = () => {
   const [error, setError] = useState<string | undefined>();
   const [forceRender, setForceRender] = useState<number>(0);
 
-  let form = useForm<zod.infer<typeof SettingsSchema>>({
+  const form = useForm<zod.infer<typeof SettingsSchema>>({
     resolver: zodResolver(SettingsSchema),
     defaultValues: {
       name: "",
