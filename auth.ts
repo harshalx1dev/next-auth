@@ -1,10 +1,11 @@
-import NextAuth, { type DefaultSession } from "next-auth";
+import NextAuth from "next-auth";
 import authConfig from "./auth.config";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { db } from "./lib/db";
 import { getUserById } from "./data/user";
 import { UserRole } from "@prisma/client";
 import { getTwoFactorConfirmationByUserId } from "./data/two-factor-confirmation";
+import { getAccountByUserId } from "./data/account";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   ...authConfig,
@@ -45,12 +46,30 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
 
     async session({ token, session }) {
-      if (token.sub && session.user) {
-        session.user.id = token.sub;
-      }
+      if (session.user) {
+        if (token.sub) {
+          session.user.id = token.sub;
+        }
+  
+        if (token.role) {
+          session.user.role = token.role as UserRole;
+        }
+  
+        if (token.isTwoFactorEnabled) {
+          session.user.isTwoFactorEnabled = token.isTwoFactorEnabled as boolean;
+        }
+  
+        if (token.name) {
+          session.user.name = token.name;
+        }
+  
+        if (token.email) {
+          session.user.email = token.email;
+        }
 
-      if (token.role && session.user) {
-        session.user.role = token.role as UserRole;
+        if (token.isOAuth) {
+          session.user.isOAuth = token.isOAuth as boolean;
+        }
       }
 
       return session;
@@ -63,7 +82,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
       if (!user) return token;
 
+      const account = await getAccountByUserId(user.id);
+
+      token.name = user.name;
+      token.email = user.email;
       token.role = user.role;
+      token.isTwoFactorEnabled = user.isTwoFactorEnabled
+      token.isOAuth = !!account;
 
       return token;
     }
