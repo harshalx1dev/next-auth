@@ -76,7 +76,7 @@ const SettingsPage = () => {
   }, [user, form]);
 
   return (
-    <Card className="w-[600px] shadow-md bg-secondary rounded-xl">
+    <Card className="w-full max-w-[600px] shadow-md bg-secondary rounded-xl">
       <CardHeader>
         <p className="text-2xl font-bold text-center flex items-center justify-center gap-x-4">Settings</p>
       </CardHeader>

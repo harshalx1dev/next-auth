@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${poppinsSans.variable} ${robotoMono.variable} font-sans antialiased`}>
+      <body className={`${poppinsSans.variable} ${robotoMono.variable} font-sans antialiased bg-[#151a1b] flex flex-col justify-center`}>
         <Toaster />
         {children}
       </body>

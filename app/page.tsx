@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const Home = () => {
   return(
-    <main className="flex h-full flex-col items-center justify-center bg-[#2d3436] bg-gradient-to-br from-[#2d3436] to-black">
+    <main className="flex h-full flex-col items-center justify-center px-4">
       <div className="space-y-6 text-center">
         <h1 className={"text-6xl font-semibold text-white drop-shadow-md flex items-center gap-4"}>
           <Image src="https://next-auth.js.org/img/logo/logo-sm.png" alt="Next Auth Logo" width={60} height={66} className="w-auto h-[60px]" /> Next Auth</h1>

@@ -26,7 +26,7 @@ const AdminPage = () => {
   }
 
   return (
-    <Card className="w-[600px] shadow-md bg-secondary rounded-xl">
+    <Card className="w-full max-w-[600px] shadow-md bg-secondary rounded-xl">
       <CardHeader>
         <p className="text-2xl font-bold text-center">Admin</p>
       </CardHeader>
