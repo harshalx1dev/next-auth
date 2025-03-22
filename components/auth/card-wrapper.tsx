@@ -16,7 +16,7 @@ interface CardWrapperProps {
 
 export const CardWrapper = ({ children, headerLabel, backButtonLabel, backButtonHref, showSocial }: CardWrapperProps) => {
   return (
-    <Card className="w-[400px] shadow-md">
+    <Card className="max-w-[400px] shadow-md w-full">
       <CardHeader>
         <Header label={headerLabel} />
       </CardHeader>
